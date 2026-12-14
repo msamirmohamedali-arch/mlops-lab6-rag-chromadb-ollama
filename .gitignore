@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# generated vector stores
+db_simple/
+db_advanced/
+
+# local data downloaded by ingest_advanced.py
+pg84.txt
+
+.env
+.DS_Store
