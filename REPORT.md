@@ -1,3 +1,5 @@
+> **Report files.** This Markdown file is the source version of the report. The PDF and DOCX versions are delivered separately and are not stored in this repository.
+
 # Lab 6 Report - Retrieval-Augmented Generation with ChromaDB and Ollama
 
 **Student:** Mohamed Samir Mohamed
@@ -66,9 +68,9 @@ The pipeline shape is identical; the differences are all in the ingestion and re
 
 ## 6. Model name mismatch
 
-The deck says generation runs on `gemma3:4b`. Both app files actually send `{"model": "qwen3.5:4b"}` to `/api/generate`, and `app/main_advanced.py` still describes the generator as Gemma in a comment and in the UI description.
+The deck names `gemma3:4b` for generation. The app files in the lab archive actually sent `{"model": "qwen3.5:4b"}` to `/api/generate`, and `app/main_advanced.py` still described the generator as Gemma in a comment and in the UI description.
 
-Handling it: the code is the thing that runs, so the pulled model has to match the string in the code. I _[chose one: pulled qwen3.5:4b as the code asks / pulled gemma3:4b and changed the model string in both app files]_. With a mismatched name, Ollama returns an error instead of an answer, so this is the first thing to check if the UI shows "Error".
+Handling it: this copy of the project follows the deck. Both app files send `gemma3:4b`, and the setup and the run scripts pull that model. The rule that matters either way is that the string in the code and the model pulled into Ollama have to be the same, because a mismatch makes `/api/generate` return an error instead of an answer, which shows up in the UI as "Error".
 
 ## 7. Results
 
