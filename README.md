@@ -21,6 +21,8 @@ Two small RAG pipelines built from the lab source. Both keep text in ChromaDB an
 ├── docs/
 │   └── company_policy.txt  # the four-line corpus for the simple pipeline
 ├── requirements.txt
+├── run_windows.bat         # one-command setup and launch (Windows)
+├── run_mac_linux.sh        # one-command setup and launch (macOS / Linux)
 └── REPORT.md               # write-up of the lab
 ```
 
@@ -40,8 +42,19 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 ollama pull nomic-embed-text     # embeddings for the advanced pipeline
-ollama pull qwen3.5:4b           # generation model the code asks for (see the note below)
+ollama pull gemma3:4b            # generation model, the one the lab deck names
 ```
+
+Or skip the manual steps and use the quick start below.
+
+## Quick start (one command)
+
+The two scripts in the repo root do the whole setup: install the requirements, pull both Ollama models, run the simple ingestion, and start the simple app on http://127.0.0.1:8000.
+
+- Windows: `run_windows.bat`
+- macOS / Linux: `chmod +x run_mac_linux.sh` once, then `./run_mac_linux.sh`
+
+Each script prints the two commands for the advanced pipeline at the end, because that one has to run in a second terminal while the simple app keeps the first one busy.
 
 ## Pipeline 1 - simple RAG over the policy document
 
@@ -74,12 +87,9 @@ python app/main_advanced.py      # http://127.0.0.1:8001
 
 ## Model name mismatch
 
-The deck names gemma3:4b for generation. Both apps send `{"model": "qwen3.5:4b"}` to Ollama, and `main_advanced.py` still has a comment and a description that say Gemma. Two ways to make it consistent:
+The deck names gemma3:4b for generation. The lab archive's app files actually sent `{"model": "qwen3.5:4b"}` to Ollama, and `app/main_advanced.py` still has a comment and a UI description that say Gemma.
 
-1. Leave the code as it is and pull the model it asks for: `ollama pull qwen3.5:4b`.
-2. Use the deck's model: `ollama pull gemma3:4b`, then change `qwen3.5:4b` to `gemma3:4b` in the `requests.post` call in both `app/main_simple.py` and `app/main_advanced.py`.
-
-Whichever you pick, the pulled model and the string in the code have to match, or `/api/generate` answers with a model-not-found error.
+This copy follows the deck: both app files send `gemma3:4b`, and the setup pulls that model. If you would rather run the string the archive shipped with, pull it and change the model value back in the `requests.post` call in `app/main_simple.py` and `app/main_advanced.py`. The pulled model and the string in the code have to match, or `/api/generate` answers with a model-not-found error.
 
 ## Rerunning the ingest steps
 
