@@ -25,7 +25,7 @@ def query_advanced(question):
     # Generate using Gemma 3
     response = requests.post(
         "http://localhost:11434/api/generate",
-        json={"model": "qwen3.5:4b", "prompt": prompt, "stream": False},
+        json={"model": "gemma3:4b", "prompt": prompt, "stream": False},
     )
     return response.json().get("response", "Error"), context
 
